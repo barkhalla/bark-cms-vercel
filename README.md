@@ -12,7 +12,7 @@ build.mjs      the site: reads src/content, writes dist/ (knows nothing about Ba
 ## Setting it up on Vercel
 
 1. Import this repository in Vercel. `vercel.json` sets the build; leave Framework Preset as "Other".
-2. Create a GitHub App for sign-in, with the callback URL `https://<your-vercel-domain>/admin/auth/callback`, and install it on this repository ([Bark's docs](https://github.com/barkhalla/bark-cms/blob/feat/hosts/docs/deploying.md#github-sign-in-on-any-host)).
+2. Create a GitHub App for sign-in, with the callback URL `https://<your-vercel-domain>/admin/auth/callback`, set to install on **Any account** (GitHub lets only the owner sign in with a private app), and install it on this repository ([Bark's docs](https://github.com/barkhalla/bark-cms/blob/feat/hosts/docs/deploying.md#github-sign-in-on-any-host)).
 3. In Vercel → Settings → Environment Variables:
 
    | Variable | Value |

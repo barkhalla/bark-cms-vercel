@@ -1,0 +1,19 @@
+{
+	"name": "bark-cms-vercel",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "node build.mjs && bark build --base /admin --static dist --content src/content",
+		"cms": "bark dev --content src/content",
+		"check": "bark check --content src/content"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"dependencies": {
+		"yaml": "^2.9.1"
+	},
+	"devDependencies": {
+		"bark-cms": "github:barkhalla/bark-cms#feat/hosts"
+	}
+}

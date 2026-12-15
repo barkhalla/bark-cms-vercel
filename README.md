@@ -41,4 +41,6 @@ Import the repository in Vercel. `vercel.json` sets the build, so leave the pres
 | `GITHUB_CLIENT_SECRET` | from the GitHub App (secret) |
 | `SESSION_SECRET` | `openssl rand -base64 32` (secret) |
 
+**Storage.** In Vercel → Storage, this project has a **Blob** store (Private, with the read-write token), so Bark can keep the demo's visitors and who is editing across Vercel's copies of the server. Netlify has this built in; on Vercel it's one click. See [Storage: Blobs and buckets](https://github.com/barkhalla/bark-cms/blob/main/docs/deploying.md#storage-blobs-and-buckets).
+
 The GitHub App's callback is `https://bark-cms-vercel.vercel.app/admin/auth/callback`. Make it installable on **Any account**: GitHub only lets the owner sign in with a private app. `npx github:barkhalla/bark-cms init` creates the app for you. See [Deploying Bark](https://github.com/barkhalla/bark-cms/blob/main/docs/deploying.md).

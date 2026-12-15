@@ -17,6 +17,6 @@
 		"yaml": "^2.9.1"
 	},
 	"devDependencies": {
-		"bark-cms": "github:barkhalla/bark-cms#f664fad571fb2051e3a4c5fabab7f41976f1c716"
+		"bark-cms": "github:barkhalla/bark-cms#v0.4.2"
 	}
 }

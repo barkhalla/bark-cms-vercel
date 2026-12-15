@@ -1,4 +1,6 @@
 # The contract between this site and Bark. Edit here or in Bark → Settings.
+site:
+  live_reload: true
 collections:
   - name: posts
     label: News

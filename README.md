@@ -1,6 +1,6 @@
 # Bark CMS on Vercel
 
-A test site for Bark 0.4.0 (spec 037): a static site on Vercel with Bark at `/admin`.
+A test site for Bark 0.4.0 (spec 039): a static site on Vercel with Bark at `/admin`.
 
 ```
 src/content/   the content: bark.config.yml and Markdown (Bark edits these)

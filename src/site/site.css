@@ -44,6 +44,10 @@ img { max-width: 100%; height: auto; display: block; }
 	border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
 }
 .cms:hover { background: var(--paper); color: var(--ink); }
+.links { display: flex; align-items: center; gap: 1.25rem; font-size: 0.9rem; }
+.mark, .links a { white-space: nowrap; }
+.links a:not(.cms) { text-decoration: none; }
+.links a:not(.cms):hover { text-decoration: underline; }
 
 main { flex: 1; width: 100%; max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter) 4rem; }
 
@@ -68,6 +72,15 @@ main { flex: 1; width: 100%; max-width: var(--page); margin: 0 auto; padding: 0 
 	font-size: 0.75rem; padding: 0.1rem 0.5rem; border: 1px solid var(--ink); white-space: nowrap;
 	align-self: center;
 }
+
+/* The journal: a sample blog with a picture per post */
+.posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.posts li { border-bottom: 1px solid var(--soft); }
+.post-row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 1.25rem; align-items: center; padding: 1.25rem 0; text-decoration: none; }
+.post-row:hover { background: var(--hover); box-shadow: -0.6rem 0 0 var(--hover), 0.6rem 0 0 var(--hover); }
+.post-row:hover .title { text-decoration: underline; }
+.thumb { width: 7.5rem; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--ink); background: var(--hover); }
+.when { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.04em; }
 
 .guide { max-width: calc(var(--measure) + 2 * var(--gutter)); padding-top: 2.5rem; }
 .back { font-size: 0.9rem; color: var(--muted); text-decoration: none; }
@@ -118,6 +131,10 @@ main { flex: 1; width: 100%; max-width: var(--page); margin: 0 auto; padding: 0 
 @media (max-width: 40rem) {
 	.row { grid-template-columns: 2.25rem 1fr; }
 	.row .badge { grid-column: 2; justify-self: start; margin-top: 0.6rem; }
+	.post-row { grid-template-columns: 5rem 1fr; gap: 0 1rem; align-items: start; }
+	.thumb { width: 5rem; }
+	.links { gap: 1rem; }
+	.home-link { display: none; }
 	.pager { grid-template-columns: 1fr; }
 	.pager .next { grid-column: 1; text-align: left; }
 }

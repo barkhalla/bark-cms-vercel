@@ -47,7 +47,11 @@ function page({ title, description, body }) {
 <body>
 <header class="bar">
 	<a class="mark" href="/">Bark <span>Guides</span></a>
-	<a class="cms" href="/admin/auth/demo">Try the CMS</a>
+	<nav class="links">
+		<a class="home-link" href="/">Guides</a>
+		<a href="/journal/">Journal</a>
+		<a class="cms" href="/admin/auth/demo">Try the CMS</a>
+	</nav>
 </header>
 ${body}
 <footer class="foot">
@@ -143,7 +147,72 @@ export function build() {
 			body: `<main class="guide"><h1>Not here</h1><p class="lede">That page doesn't exist. <a href="/">All guides</a></p></main>`
 		})
 	);
+	buildJournal();
 	return guides.length;
+}
+
+// A sample blog with pictures, to try image fields and the list's thumbnails in the demo
+const DATE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dateOf = (d) => (d ? DATE.format(new Date(d)) : '');
+
+function buildJournal() {
+	const posts = entries('journal')
+		.filter((p) => !p.draft)
+		.sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')));
+	mkdirSync(join(OUT, 'journal'), { recursive: true });
+
+	const list = posts
+		.map(
+			(p) => `<li>
+		<a class="post-row" href="/journal/${p.slug}/">
+			${p.cover ? `<img class="thumb" src="${esc(p.cover)}" alt="" loading="lazy" style="view-transition-name: cover-${p.slug}">` : '<span class="thumb"></span>'}
+			<span class="text">
+				<span class="title" style="view-transition-name: title-${p.slug}">${esc(p.title)}</span>
+				<span class="summary">${esc(p.summary)}</span>
+				<span class="when">${dateOf(p.date)}${p.kind ? ` · ${esc(p.kind)}` : ''}</span>
+			</span>
+		</a>
+	</li>`
+		)
+		.join('\n\t');
+
+	writeFileSync(
+		join(OUT, 'journal', 'index.html'),
+		page({
+			title: 'Journal · Bark Guides',
+			description: 'A sample blog to try Bark on: news from Paper Lanterns, a band that only exists here.',
+			body: `<main class="home">
+	<section class="hero">
+		<p class="kicker">A sample blog to try Bark on</p>
+		<h1>Journal</h1>
+		<p class="intro">News from Paper Lanterns, a band that only exists here. Open it in the CMS to change a picture, write a post or reorder the list.</p>
+	</section>
+	<ol class="posts">
+	${list}
+	</ol>
+</main>`
+		})
+	);
+
+	for (const p of posts) {
+		const dir = join(OUT, 'journal', p.slug);
+		mkdirSync(dir, { recursive: true });
+		writeFileSync(
+			join(dir, 'index.html'),
+			page({
+				title: `${p.title} · Journal`,
+				description: p.summary,
+				body: `<main class="guide">
+	<a class="back" href="/journal/">Journal</a>
+	<p class="meta"><span class="num">${dateOf(p.date)}</span>${p.kind ? ` <span class="badge">${esc(p.kind)}</span>` : ''}</p>
+	<h1 style="view-transition-name: title-${p.slug}">${esc(p.title)}</h1>
+	${p.summary ? `<p class="lede">${esc(p.summary)}</p>` : ''}
+	${p.cover ? `<figure class="cover"><img src="${esc(p.cover)}" alt="" style="view-transition-name: cover-${p.slug}"></figure>` : ''}
+	<div class="prose">${marked.parse(p.body ?? '')}</div>
+</main>`
+			})
+		);
+	}
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };

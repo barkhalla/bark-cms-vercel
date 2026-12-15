@@ -14,6 +14,7 @@ media:
 
 lists:
   levels: [ First steps, Everyday, Setup ]
+  kinds: [ News, Tour, Studio ]
 
 collections:
   - name: tutorials
@@ -25,6 +26,20 @@ collections:
       - { name: order, label: Position, type: number, min: 1, step: 1, hint: Where the guide sits on the home page }
       - { name: level, label: Level, type: select, options: levels, badge: true }
       - { name: cover, label: Picture, type: image, preview: true }
+      - { name: draft, label: Draft, type: boolean, badge: true, hint: Drafts stay off the site }
+      - { name: body, label: Text, type: markdown }
+
+  # A sample blog with a picture per post, to try image fields in the demo
+  - name: journal
+    label: Journal
+    folder: journal
+    sort: { field: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: kind, label: Kind, type: select, options: kinds, badge: true }
+      - { name: cover, label: Picture, type: image, preview: true }
+      - { name: summary, label: Summary, type: text, hint: One or two sentences under the title }
       - { name: draft, label: Draft, type: boolean, badge: true, hint: Drafts stay off the site }
       - { name: body, label: Text, type: markdown }
 

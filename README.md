@@ -1,29 +1,44 @@
 # Bark CMS on Vercel
 
-A test site for Bark 0.4.0 (spec 039): a static site on Vercel with Bark at `/admin`.
+**Live:** https://bark-cms-vercel.vercel.app · **CMS:** https://bark-cms-vercel.vercel.app/admin
+
+An example site for [Bark](https://github.com/barkhalla/bark-cms), a small CMS for sites whose content lives in a Git repository. The site is a set of short guides to Bark, and the guides are edited with Bark itself: every page is a Markdown file in this repository, and every save in the CMS is a commit that rebuilds the site.
+
+The same site also runs on Netlify, from [its own repository](https://github.com/barkhalla/bark-cms-netlify) ([live](https://bark-cms-example.netlify.app)). The two differ only in how they're deployed.
 
 ```
-src/content/   the content: bark.config.yml and Markdown (Bark edits these)
-build.mjs      the site: reads src/content, writes dist/ (knows nothing about Bark)
+src/content/              what Bark edits
+  bark.config.yml         the collections and their fields
+  tutorials/*.md          the guides
+  pages/home.yml          the home page's title and introduction
+  public/media/           pictures; uploads from Bark land here
+src/site/site.css         the look: Bark's Classic theme, with view transitions between pages
+build.mjs                 reads src/content, writes dist/ (no Bark import)
 ```
 
-`npm run build` builds the site, then `bark build` writes `.vercel/output`: the site's files, Bark's files under `/admin`, and one function for `/admin` and `/admin/*`.
+## On your computer
 
-## Setting it up on Vercel
+```bash
+npm install
+npm run dev      # the site at http://localhost:5174, rebuilt on every page load
+npm run cms      # Bark at http://localhost:5173, editing src/content directly, no sign-in
+```
 
-1. Import this repository in Vercel. `vercel.json` sets the build; leave Framework Preset as "Other".
-2. Create a GitHub App for sign-in, with the callback URL `https://<your-vercel-domain>/admin/auth/callback`, set to install on **Any account** (GitHub lets only the owner sign in with a private app), and install it on this repository ([Bark's docs](https://github.com/barkhalla/bark-cms/blob/feat/hosts/docs/deploying.md#github-sign-in-on-any-host)).
-3. In Vercel → Settings → Environment Variables:
+## Deploying
 
-   | Variable | Value |
-   |---|---|
-   | `GITHUB_REPO` | `barkhalla/bark-cms-vercel` |
-   | `GITHUB_BRANCH` | `main` |
-   | `GITHUB_CONTENT_DIR` | `src/content` |
-   | `GITHUB_CLIENT_ID` | from the GitHub App |
-   | `GITHUB_CLIENT_SECRET` | from the GitHub App (sensitive) |
-   | `SESSION_SECRET` | `openssl rand -base64 32` (sensitive) |
+```bash
+npm run build    # node build.mjs && bark build --base /admin --static dist --content src/content
+```
 
-4. Redeploy, then open `/admin`.
+Import the repository in Vercel. `vercel.json` sets the build, so leave the preset on "Other". `bark build` writes `.vercel/output`: the site, the CMS files under `/admin`, and one function for `/admin/*`. Set these in Settings → Environment Variables:
 
-Locally: `npm install`, then `npm run cms` edits `src/content` at http://localhost:5173.
+| Variable | Value |
+|---|---|
+| `GITHUB_REPO` | `barkhalla/bark-cms-vercel` |
+| `GITHUB_BRANCH` | `main` |
+| `GITHUB_CONTENT_DIR` | `src/content` |
+| `GITHUB_CLIENT_ID` | from the GitHub App |
+| `GITHUB_CLIENT_SECRET` | from the GitHub App (secret) |
+| `SESSION_SECRET` | `openssl rand -base64 32` (secret) |
+
+The GitHub App's callback is `https://bark-cms-vercel.vercel.app/admin/auth/callback`. Make it installable on **Any account**: GitHub only lets the owner sign in with a private app. `npx github:barkhalla/bark-cms init` creates the app for you. See [Deploying Bark](https://github.com/barkhalla/bark-cms/blob/main/docs/deploying.md).

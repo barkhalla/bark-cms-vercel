@@ -1,0 +1,3 @@
+kicker: A small CMS for sites in a Git repository
+title: Edit your site, keep your files.
+intro: Short guides to Bark, written in Bark. Every page here is a Markdown file in this site's repository, and every save in the CMS is a commit that rebuilds it.

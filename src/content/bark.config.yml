@@ -1,20 +1,34 @@
 # The contract between this site and Bark. Edit here or in Bark → Settings.
 site:
   live_reload: true
+
+media:
+  folder: public/media
+  url: /media
+
+lists:
+  levels: [ First steps, Everyday, Setup ]
+
 collections:
-  - name: posts
-    label: News
-    folder: posts
+  - name: tutorials
+    label: Guides
+    folder: tutorials
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: date, label: Date, type: date, required: true }
-      - { name: draft, label: Draft, type: boolean }
-      - { name: body, label: Body, type: markdown }
+      - { name: summary, label: Summary, type: text, hint: One or two sentences under the title }
+      - { name: order, label: Position, type: number, min: 1, step: 1, hint: Where the guide sits on the home page }
+      - { name: level, label: Level, type: select, options: levels, badge: true }
+      - { name: cover, label: Picture, type: image, preview: true }
+      - { name: draft, label: Draft, type: boolean, badge: true, hint: Drafts stay off the site }
+      - { name: body, label: Text, type: markdown }
 
-  - name: characters
-    label: Characters
-    folder: characters
-    fields:
-      - { name: title, label: Name, type: string, required: true }
-      - { name: role, label: Role, type: string }
-      - { name: body, label: Story, type: markdown }
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home
+        file: pages/home.yml
+        fields:
+          - { name: kicker, label: Line above the title, type: string }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: intro, label: Introduction, type: text }

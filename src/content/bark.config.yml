@@ -3,6 +3,11 @@ site:
   live_reload: true
   demo: true
 
+# Underline the phrases readers skim past (Settings → Experimental → Writing patterns)
+writing:
+  check: true
+  language: en
+
 media:
   folder: public/media
   url: /media

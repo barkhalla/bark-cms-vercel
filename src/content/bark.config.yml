@@ -1,6 +1,7 @@
 # The contract between this site and Bark. Edit here or in Bark → Settings.
 site:
   live_reload: true
+  demo: true
 
 media:
   folder: public/media

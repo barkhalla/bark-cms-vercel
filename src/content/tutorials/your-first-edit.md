@@ -5,7 +5,7 @@ order: 1
 level: First steps
 cover: /media/editor.webp
 ---
-Bark lives at `/admin` on this site. Open it and click **Sign in with GitHub**. Bark asks GitHub who you are and what you may do in this site's repository:
+Bark lives at `/admin` on this site. Anyone can try it: **Try the CMS** at the top of this page opens a demo, where your changes are yours alone and never reach the site. To edit the real site, open `/admin` and click **Sign in with GitHub**. Bark asks GitHub who you are and what you may do in this site's repository:
 
 - **Write** access on GitHub makes you an Editor: you change entries and Media.
 - **Maintain** or **Admin** makes you an Admin, who also has Settings.

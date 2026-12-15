@@ -47,7 +47,7 @@ function page({ title, description, body }) {
 <body>
 <header class="bar">
 	<a class="mark" href="/">Bark <span>Guides</span></a>
-	<a class="cms" href="/admin/">Open the CMS</a>
+	<a class="cms" href="/admin/auth/demo">Try the CMS</a>
 </header>
 ${body}
 <footer class="foot">

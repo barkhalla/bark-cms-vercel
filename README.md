@@ -1,6 +1,6 @@
 # Bark CMS on Vercel
 
-**Live:** https://bark-cms-vercel.vercel.app · **CMS:** https://bark-cms-vercel.vercel.app/admin
+**Live:** https://bark-cms-vercel.vercel.app · **CMS:** https://bark-cms-vercel.vercel.app/admin · **Demo, no sign-in:** https://bark-cms-vercel.vercel.app/admin/auth/demo
 
 An example site for [Bark](https://github.com/barkhalla/bark-cms), a small CMS for sites whose content lives in a Git repository. The site is a set of short guides to Bark, and the guides are edited with Bark itself: every page is a Markdown file in this repository, and every save in the CMS is a commit that rebuilds the site.
 

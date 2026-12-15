@@ -1,5 +1,5 @@
 ---
 title: Eytran
-role: Wandering skald
+role: Wandering Saxon!
 ---
 Collects stories from every port.
